@@ -1,5 +1,5 @@
 /* 인터넷이 끊겨도 노트 화면은 열리도록, 화면 파일만 보관합니다. 늘 새 파일을 먼저 받아 옵니다. */
-const C = 'jy-reading-v35';
+const C = 'jy-reading-v36';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './img/map_light.jpg', './img/map_dark.jpg', './img/golden_book.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

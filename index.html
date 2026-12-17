@@ -521,7 +521,7 @@ html.dk .infoc.fam{background-image:none}
 .rdguide summary::after{content:"⌄";color:var(--mut);font-size:20px;line-height:.8}
 .rdguide[open] summary::after{content:"⌃"}
 .rdguide p{margin:0 18px 14px;line-height:1.65}
-.gpill{background:var(--pris);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55;margin:0 0 4px}
+.tellg{background:var(--pris);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55;margin:0 0 4px}
 .said{padding:14px 16px 8px}
 .said>b,.lblb{display:block;font:800 16px/1.3 var(--sans);margin:0 0 8px}
 .lblb{margin:16px 0 8px}
@@ -1174,7 +1174,7 @@ body = '<span class="tagp soft">' + (S.ch + 1) + '편</span><h2 class="sth big">
 acts = S.cur.read ? next('✓ 다 읽었어 · 다음으로') : '<button class="btn pri big" id="st-read">다 읽었어요</button>';
 } else if (x.id === 'talk'){
 const k = x.pre + 'tell';
-body = title('TALK', '말로 들려주기') + '<p class="gpill">' + esc(x.bc.tell || TELL_DEF) + '</p>' + micBtn(k) +
+body = title('TALK', '말로 들려주기') + '<p class="tellg">' + esc(x.bc.tell || TELL_DEF) + '</p>' + micBtn(k) +
 (SR ? '' : '<p class="tip">' + (PHONE ? '<b>말은 키보드 🎤로.</b> 칸을 누르고 키보드의 마이크를 누른 다음 말해 봐.' : '<b>말은 마이크로.</b> 칸을 누르고 <b>Windows 키 + H</b>를 누른 다음 말해 봐.') + '</p>') +
 '<div class="card said"><b>말한 내용</b>' + ta(k, '말하면 여기에 글자로 써져. 직접 써도 돼.', 'mid') + '<button class="linkbtn" data-focus="f-' + k + '">✏️ 직접 입력하기</button></div>';
 acts = next();
